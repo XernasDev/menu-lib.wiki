@@ -74,8 +74,6 @@ public final class MenuLibTests extends JavaPlugin {
 
 To create a Menu, you have to create a class that extends from the `Menu` or `PaginatedMenu` class.
 
-### Menu
-
 ```java
 import dev.xernas.menulib.Menu;
 import dev.xernas.menulib.utils.InventorySize;
@@ -127,4 +125,9 @@ Then, to open your menu, create a new instance of it and call the `open()` metho
 
 For example, you can do that inside a command to open the menu when you execute a command.
 
-Go see the Menu page for more information about menus!
+Go see the Menus page for more information about menus!
+
+## Learn More
+
+Okay, now that you know the basics, you can dive into the more serious stuff like the ItemBuilder and the PaginatedMenu!
+:) 
