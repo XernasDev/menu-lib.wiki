@@ -10,7 +10,7 @@ First, you have to install it, you can use a **dependency manager** or the **[re
 
 Clone the GitHub repo<br/>
 `git clone https://github.com/Xernas78/menu-lib.git`<br/>
-Then install it as a _local Maven repository_ using<br/>
+Then install it as a _local Maven dependency_ using<br/>
 `maven install`<br>
 
 **Maven**
