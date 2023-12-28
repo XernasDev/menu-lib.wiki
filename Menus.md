@@ -2,7 +2,7 @@
 
 So this library is for creating menus right? So here we are! We are going to create menus
 
-There are two types of menus, the simple Menu and the Paginated Menu
+There are two types of menus, the simple [Menu](https://github.com/Xernas78/menu-lib/wiki/Menus#menu) and the [Paginated Menu](https://github.com/Xernas78/menu-lib/wiki/Menus#paginated-menu)
 
 If you want to make a simple one-page menu, for example, a game selection menu, use the simple [Menu](https://github.com/Xernas78/menu-lib/wiki/Menus#menu)
 
