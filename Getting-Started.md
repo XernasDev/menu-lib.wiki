@@ -129,5 +129,5 @@ Go see the Menus page for more information about menus!
 
 ## Learn More
 
-Okay, now that you know the basics, you can dive into the more serious stuff like the ItemBuilder and the PaginatedMenu!
+Okay, now that you know the basics, you can dive into the more serious stuff like the ItemBuilder and the PaginatedMenu
 :) 
