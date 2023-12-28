@@ -125,9 +125,9 @@ Then, to open your menu, create a new instance of it and call the `open()` metho
 
 For example, you can do that inside a command to open the menu when you execute a command.
 
-Go see the Menus page for more information about menus!
+Go see the [Menus](https://github.com/Xernas78/menu-lib/wiki/Menus) page for more information about menus!
 
 ## Learn More
 
-Okay, now that you know the basics, you can dive into the more serious stuff like the ItemBuilder and the PaginatedMenu
+Okay, now that you know the basics, you can dive into the more serious stuff like the [ItemBuilder](https://github.com/Xernas78/menu-lib/wiki/Item-Builder) and the [PaginatedMenu](https://github.com/Xernas78/menu-lib/wiki/Menus#paginated-menu)
 :) 
