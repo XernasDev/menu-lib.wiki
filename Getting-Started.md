@@ -4,7 +4,7 @@
 
 First, you have to install it, you can use a **dependency manager** or the **[release](https://github.com/Xernas78/menu-lib/releases/tag/1.1.0)**
 
-### Dependency Manager:
+### Dependency Manager
 
 **You must have Maven installed**
 
@@ -39,7 +39,7 @@ dependencies {
 }
 ```
 
-### Release:
+### Release
 
 Just add the jar file to the project :)
 
