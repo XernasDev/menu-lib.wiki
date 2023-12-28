@@ -6,7 +6,7 @@ There are two types of menus, the simple [Menu](https://github.com/Xernas78/menu
 
 If you want to make a simple one-page menu, for example, a game selection menu, use the simple [Menu](https://github.com/Xernas78/menu-lib/wiki/Menus#menu)
 
-If you want to make a complex menu with a varying number of pages, for example, a player selection menu, use the [Paginated Menu](https://github.com/Xernas78/menu-lib/wiki/Menus#paginated-menu)
+If you want to make a menu with a varying number of pages, for example, a player selection menu, use the [Paginated Menu](https://github.com/Xernas78/menu-lib/wiki/Menus#paginated-menu)
 
 
 ## Menu
