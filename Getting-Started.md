@@ -121,8 +121,8 @@ The inventory works with a Map so it's easier to work with, the map has an Integ
 Then, to open your menu, create a new instance of it and call the `open()` method
 
 ```java
-   WikiMenu menu = new WikiMenu(player);
-   menu.open();
+WikiMenu menu = new WikiMenu(player);
+menu.open();
 ```
 
 For example, you can do that inside a command to open the menu when you execute a command.
