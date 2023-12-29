@@ -6,6 +6,8 @@ First, you have to install it, you can use a **dependency manager** or the **[re
 
 ### Dependency Manager
 
+`Note: Since, for now, this project doesn't have a repository, you have to do it locally`
+
 **You must have Maven installed**
 
 Clone the GitHub repo<br/>
