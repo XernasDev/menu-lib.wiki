@@ -11,6 +11,10 @@ Menus are GUIs based on the Bukkit inventory system, there are two types of them
 
 You can use this Menu for multiple things like a /sell GUI, a staff-only GUI with the permission system, and many other things. This type of Menu is a simple menu with one page, you can put a maximum of 54 items inside
 
+### Create a Menu
+
+We already saw how to create a Menu on the [Getting Started](https://github.com/Xernas78/menu-lib/wiki/Getting-Started#creating-menus) page, go check it out!
+
 ### How does it work?
 
 The Menu is an abstract class with multiple methods that other classes can override, here is the Menu class:
@@ -153,6 +157,8 @@ In this class, there are all the possible inventory sizes for the menus, so here
 - **LARGEST**: 54
 
 ## Paginated Menu
+
+### Create a Paginated Menu
 
 ### How does it work?
 
