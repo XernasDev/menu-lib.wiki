@@ -80,7 +80,7 @@ public abstract class Menu implements InventoryHolder {
 
     @NotNull
     @Override
-    public final Inventory getInventory() { // I advise you to not call this method, you don't need it
+    public final Inventory getInventory() { // I advise you not to call this method, you don't need it
         return Bukkit.createInventory(this, getInventorySize().getSize(), getName());
     }
 
@@ -134,7 +134,7 @@ The back method is used to get back to the previous menu you were on, it can be 
 
 **ItemUtils class**
 
-I'm probably going to add other things to this class in future updates.
+I'm going to add other things to this class in future updates.
 
 ```java
 createItem(String name, Material material)
@@ -144,7 +144,7 @@ Can create a simple ItemStack with a name, used for little menu items that aren'
 ```java
 isItem(item, itemId)
 ```
-The same as the Menu class one, probably going to replace it.
+It's the same as the Menu class one, I'm probably going to replace it.
 
 **InventorySizes**
 
@@ -158,10 +158,165 @@ In this class, there are all the possible inventory sizes for the menus, so here
 
 ## Paginated Menu
 
+You can use a Paginated Menu for heavier menus like a player selection menu or an auction house menu, the only limit is your imagination. You can put A LOT of items in a Paginated Menu, I have tested it for 1k+ items (36 pages).
+
 ### Create a Paginated Menu
+
+To create one, it is as simple as a normal menu, you have to create a class that extends `PaginatedMenu` like this:
+```java
+public class PaginatedWikiMenu extends PaginatedMenu {
+
+    public PaginatedWikiMenu(Player owner) {
+        super(owner);
+    }
+
+    @Override
+    public @Nullable Material getBorderMaterial() {
+        return Material.GRAY_STAINED_GLASS_PANE;
+    }
+
+    @Override
+    public @NotNull List<Integer> getStaticSlots() {
+        return StaticSlots.BOTTOM;
+    }
+
+    @Override
+    public @NotNull List<ItemStack> getItems() {
+        List<ItemStack> items = new ArrayList<>();
+        for (int i = 0; i < 1000; i++) {
+           items.add(ItemUtils.createItem("Item " + i, Material.IRON_INGOT));
+        }
+        return items;
+    }
+
+    @Override
+    public Map<Integer, ItemStack> getButtons() {
+        Map<Integer, ItemStack> map = new HashMap<>();
+        map.put(49, new ItemBuilder(this, Material.BARRIER, itemMeta -> itemMeta.setDisplayName(ChatColor.GRAY + "Close"))
+                .setCloseButton());
+        map.put(48, new ItemBuilder(this, Material.RED_CONCRETE, itemMeta -> itemMeta.setDisplayName(ChatColor.RED + "Previous"))
+                .setPreviousPageButton());
+        map.put(50, new ItemBuilder(this, Material.GREEN_CONCRETE, itemMeta -> itemMeta.setDisplayName(ChatColor.GREEN + "Next"))
+                .setNextPageButton());
+        return map;
+    }
+
+    @Override
+    public @NotNull String getName() {
+        return ChatColor.GREEN + "Hey Wiki ! (page " + getPage() + ")";
+    }
+
+    @Override
+    public void onInventoryClick(InventoryClickEvent inventoryClickEvent) {
+
+    }
+}
+```
+
+The most important methods are `getStaticSlots()` `getItems()` and `getButtons()`.
+
+- Static slots are slots that don't move, they are going to be the same regardless of the page, so you can choose those slots using different presets or with your slots if you want.
+- The items are all the items that will go in the menu, so for a player selection menu, it's gonna be the player heads, and for an auction house menu, it's gonna be the items that people are selling.
+- The buttons are the different useful buttons that we find on each page, so of course the buttons must be on a static slot.
+
+The `getBorderMaterial()` method sets the material of static slots but of course, the buttons override them.
+
+Have fun!
 
 ### How does it work?
 
+The `PaginatedMenu` class extends `Menu` and is also an abstract class:
+```java
+public abstract class PaginatedMenu extends Menu {
+    private int page = 0;
+    private int numberOfPages;
+
+    public PaginatedMenu(Player owner) {
+        super(owner);
+    }
+
+    @Nullable
+    public abstract Material getBorderMaterial();
+
+    @NotNull
+    public abstract List<Integer> getStaticSlots();
+
+    @NotNull
+    public abstract List<ItemStack> getItems();
+
+    public abstract Map<Integer, ItemStack> getButtons();
+
+    @Override
+    @NotNull
+    public final Map<Integer, ItemStack> getContent() {
+        Map<Integer, ItemStack> map = new HashMap<>();
+        for (Integer staticSlot : getStaticSlots()) {
+            map.put(staticSlot, ItemUtils.createItem(" ", getBorderMaterial() == null ? Material.AIR : getBorderMaterial()));
+        }
+        List<Integer> staticSlots = removeRecurringIntegers(getStaticSlots());
+        int maxItems = getInventorySize().getSize() - staticSlots.size();
+        numberOfPages = (int) Math.ceil((double) getItems().size() / maxItems) - 1;
+
+        // Pagination
+        int index = 0;
+        for (int i = 0; i < getInventory().getSize(); i++) {
+            if (!staticSlots.contains(i)) {
+                if (index + maxItems * page < getItems().size()) {
+                    map.put(i, getItems().get(index + maxItems * page));
+                    index++;
+                }
+            }
+        }
+        // Pagination
+
+        if (getButtons() != null) {
+            getButtons().forEach((integer, itemStack) -> {
+                if (staticSlots.contains(integer)) {
+                    map.put(integer, itemStack);
+                }
+            });
+        }
+        return map;
+    }
+
+    @Override
+    public final @NotNull InventorySize getInventorySize() {
+        return InventorySize.LARGEST;
+    }
+    public final void setPage(int page) {
+        this.page = page;
+    }
+    public final int getPage() {
+        return page;
+    }
+
+    public final boolean isLastPage() {
+        return page == numberOfPages;
+    }
+}
+```
+
+Here it is, all the page stuff is taken care of inside of the `getContent()` method.
+
 ### Utilities
 
-It has all the utilities of the Menu 
+The main utility class used here is the `StaticSlots` class along with [ItemBuilder](https://github.com/Xernas78/menu-lib/wiki/Item-Builder)
+
+**Static Slots**
+Static Slots are slots that stay the same regardless of the page, they are stored in a list of integers, and the integers are the id of the slots.
+I made some presets of static slots, they are all in the `StaticSlots` class, here are some examples of them:
+- STANDARD: All border slots
+- BOTTOM/TOP/LEFT/RIGHT: Only the bottom/top/left/right line of slots
+- MIDDLE_BUTTONS: Only slots with ID 48, 49, 50
+
+And what happens if I don't like any of the presets?
+- If you don't like the presets, you can merge multiple presets or your list of slots using the `combine(list, list2)` method.
+- If you don't like any of the lists and want to make your own, use the `getStaticSlots` method and just give your slots as a parameter!
+
++ It has all the utilities of the Menu
+
+## More ?
+
+Now that you can create perfectly your menus, go check out the ItemBuilder if it's not already done
+
+Have fun using MenuLib!
