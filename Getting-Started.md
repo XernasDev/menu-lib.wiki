@@ -23,7 +23,7 @@ Add this to your pom.xml file:
 <dependency>
    <groupId>dev.xernas</groupId>
    <artifactId>MenuLib</artifactId>
-   <version>1.1.0</version>
+   <version>1.3.0</version>
 </dependency>
 ```
 
@@ -37,7 +37,7 @@ repositories {
 }
 
 dependencies {
-    compile 'dev.xernas:MenuLib:1.1.0'
+    compile 'dev.xernas:MenuLib:1.3.0'
 }
 ```
 
